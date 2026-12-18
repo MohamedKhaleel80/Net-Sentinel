@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is enabled for the demo Release APK because the LAN backend is
+  assigned by DHCP and cannot be expressed as a fixed Android domain rule.
+  The app's centralized URL policy is the actual restriction: it accepts HTTP
+  only for loopback, RFC1918/link-local addresses, IPv6 ULA/link-local, and
+  .local names; external HTTP origins are rejected before any request.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

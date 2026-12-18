@@ -1,0 +1,13 @@
+# Keep the Gradle wrapper (gradlew, gradlew.bat, and gradle-wrapper.jar)
+# publishable: it is required to build the Android project.
+/.gradle
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Remember to never publicly share your keystore.
+# See https://flutter.dev/to/reference-keystore
+key.properties
+**/*.keystore
+**/*.jks

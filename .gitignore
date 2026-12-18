@@ -1,0 +1,218 @@
+# =============================================================================
+# Net-Sentinel monorepo .gitignore
+#
+# This file intentionally covers the Flutter client, the ASP.NET Core backend,
+# the Windows Agent, the IDS PowerShell/Suricata assets, and local development
+# tooling. Never commit real credentials, databases, packet captures, signing
+# material, runtime data, or build output.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Operating system metadata
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.ipr
+*.iws
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.VC.db
+*.VC.opendb
+
+# -----------------------------------------------------------------------------
+# .NET build, test, and publish output
+# -----------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+publish/
+Publish/
+*.nupkg
+*.snupkg
+project.assets.json
+project.nuget.cache
+*.deps.json
+*.runtimeconfig.json
+*.nuget.props
+*.nuget.targets
+
+# -----------------------------------------------------------------------------
+# Flutter, Dart, and Pub
+# -----------------------------------------------------------------------------
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+*.dart_tool/
+doc/api/
+app.*.symbols
+app.*.map.json
+
+# Flutter platform ephemeral/generated files
+**/android/.gradle/
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Pods/
+**/macos/Flutter/ephemeral/
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/xcuserdata/
+**/*.xcuserstate
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+
+# -----------------------------------------------------------------------------
+# Local configuration and secrets
+#
+# Keep the committed *.example.json templates. Real environment-specific
+# configuration must be supplied through user secrets, environment variables,
+# DPAPI, or a protected secret store.
+# -----------------------------------------------------------------------------
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.*.local.json
+**/appsettings.Local.json
+**/secrets.json
+**/*.secret.json
+**/.env
+**/.env.*
+!**/.env.example
+**/firebase-service-account.json
+**/google-services.json
+**/GoogleService-Info.plist
+**/key.properties
+**/login.json
+**/register.json
+
+# Signing and certificate material
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.keystore
+**/*.jks
+**/*.snk
+
+# -----------------------------------------------------------------------------
+# Databases and local runtime data
+# -----------------------------------------------------------------------------
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite3
+**/*.mdf
+**/*.ldf
+**/*.ndf
+**/outbox.db
+**/AgentData/
+**/IDS/Logs/
+**/IDS/Downloads/
+**/IDS/Deploy/
+**/IDS/Suricata/Extracted/
+**/IDS/Suricata/Logs/
+# Runtime artifact storage only; do not hide source directories such as
+# Backend/NetSentinel.API/Services/Artifacts.
+**/App_Data/Artifacts/
+**/Data/Artifacts/
+Backend/NetSentinel.API/artifacts/
+**/App_Data/
+
+# -----------------------------------------------------------------------------
+# Logs, crash dumps, and temporary files
+# -----------------------------------------------------------------------------
+*.log
+*.pid
+*.dmp
+*.etl
+*.trace
+crashdumps/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+.tmp*/
+.tmp-*/
+.tmp_*/
+
+# -----------------------------------------------------------------------------
+# Packet captures and captured evidence
+# -----------------------------------------------------------------------------
+*.pcap
+*.pcapng
+*.cap
+*.pcap.gz
+*.pcapng.gz
+
+# -----------------------------------------------------------------------------
+# Local archives and published bundles
+# -----------------------------------------------------------------------------
+*.zip
+*.7z
+*.rar
+
+# -----------------------------------------------------------------------------
+# Node.js tooling (documentation or helper scripts)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------------------------------------------------------
+# Keep Gradle wrapper files publishable
+#
+# The Android Gradle wrapper (gradlew, gradlew.bat, and
+# gradle/wrapper/gradle-wrapper.jar) is required to build the project and must
+# not be ignored. The Flutter/android/.gitignore in this repository is aligned
+# with this rule.
+# -----------------------------------------------------------------------------

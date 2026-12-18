@@ -1,0 +1,17 @@
+# NetSentinel starter rules.
+#
+# These rules are intentionally narrow and are used to prove the Suricata ->
+# EVE -> Agent -> backend pipeline without generating broad traffic noise.
+# They are detection-only: no rule drops, rejects, or modifies traffic.
+#
+# Add managed rule sets (for example ET Open) through your normal Suricata
+# update process. Keep third-party rule files in this directory and list them
+# under rule-files in suricata.yaml.
+
+# Validation rule: ICMP echo request. Useful for a controlled capture test
+# from another host or from the same host to its default gateway.
+alert icmp any any -> any any (msg:"NetSentinel validation ICMP echo request"; itype:8; sid:9000001; rev:1;)
+
+# Validation rule: DNS query for the reserved .invalid name. This does not
+# match ordinary DNS traffic unless the exact name is queried.
+alert dns any any -> any any (msg:"NetSentinel validation DNS query"; dns.query; content:"netsentinel-test.invalid"; nocase; sid:9000002; rev:1;)

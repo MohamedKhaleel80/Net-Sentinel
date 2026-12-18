@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Backend/NetSentinel.API/NetSentinel.API.csproj" />
+  <Project Path="Backend/NetSentinel.API.Tests/NetSentinel.API.Tests.csproj" />
+  <Project Path="Agent/NetSentinel.WindowsAgent/NetSentinel.WindowsAgent.csproj" />
+  <Project Path="Agent/NetSentinel.WindowsAgent.Tests/NetSentinel.WindowsAgent.Tests.csproj" />
+</Solution>

@@ -1,0 +1,131 @@
+%YAML 1.1
+---
+# NetSentinel Suricata configuration template.
+#
+# Install-NetSentinel.ps1 replaces the three placeholders below with absolute
+# paths:
+#   __RULES_DIR__        directory containing netsentinel.rules
+#   __DEFAULT_LOG_DIR__  directory for eve.json, fast.log, stats.log
+#   __CONFIG_DIR__       directory containing classification/reference/threshold
+#
+# The Agent also passes "-l <log directory>" at runtime, which overrides
+# default-log-dir. Both values must still be valid so "suricata -T" succeeds.
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
+
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: 1521
+    SSH_PORTS: 22
+    DNP3_PORTS: 20000
+    MODBUS_PORTS: 502
+    FILE_DATA_PORTS: "[$HTTP_PORTS,110,143]"
+    FTP_PORTS: 21
+    GENEVE_PORTS: 6081
+    VXLAN_PORTS: 4789
+    TEREDO_PORTS: 3544
+
+default-rule-path: '__RULES_DIR__'
+
+rule-files:
+  - netsentinel.rules
+  # Replaced atomically by Update-NetSentinelRules.ps1. The installer creates
+  # an empty file so this configuration validates before the first update.
+  - netsentinel-managed.rules
+
+default-log-dir: '__DEFAULT_LOG_DIR__'
+
+classification-file: '__CONFIG_DIR__/classification.config'
+reference-config-file: '__CONFIG_DIR__/reference.config'
+threshold-file: '__CONFIG_DIR__/threshold.config'
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            # The Agent stores the raw alert line for investigation context.
+            # Keep payloads and HTTP bodies out of that line: alert metadata,
+            # 5-tuples and rule identity are sufficient for detection review.
+            payload: no
+            payload-printable: no
+            packet: no
+            metadata: yes
+            http-body: no
+            http-body-printable: no
+            tagged-packets: no
+        - http:
+            extended: yes
+        - dns:
+            query: yes
+            answer: yes
+        - tls:
+            extended: yes
+        - flow
+        - stats:
+            totals: yes
+            threads: no
+            deltas: yes
+
+  - fast:
+      enabled: yes
+      filename: fast.log
+      append: yes
+
+  - stats:
+      enabled: yes
+      filename: stats.log
+      append: yes
+
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+    - file:
+        enabled: yes
+        level: info
+        filename: suricata.log
+
+stats:
+  enabled: yes
+  interval: 30
+
+pcap:
+  - interface: default
+
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+    dns:
+      tcp:
+        enabled: yes
+      udp:
+        enabled: yes
+    tls:
+      enabled: yes
+    ftp:
+      enabled: yes
+    smtp:
+      enabled: yes
+    ssh:
+      enabled: yes

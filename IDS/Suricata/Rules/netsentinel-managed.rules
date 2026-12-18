@@ -1,0 +1,6 @@
+# NetSentinel managed rule set.
+#
+# This file is replaced atomically by IDS\Scripts\Update-NetSentinelRules.ps1.
+# Do not edit it by hand: local changes are overwritten on the next update.
+# The installer creates it empty so suricata.yaml validates before the first
+# managed update.
